@@ -1,6 +1,8 @@
 package com.changsheng.carlauncher
 
 import android.Manifest
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.bluetooth.BluetoothAdapter
 import android.net.wifi.WifiManager
 import android.app.Dialog
@@ -68,6 +70,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        applyImmersiveFullscreen()
 
         repo = AppRepository(this)
         parking = ParkingManager(this)
@@ -93,8 +96,26 @@ class MainActivity : AppCompatActivity(), LocationListener {
         updateParkingBadge()
     }
 
+    private fun applyImmersiveFullscreen() {
+        @Suppress("DEPRECATION")
+        window.decorView.systemUiVisibility = (
+            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                or View.SYSTEM_UI_FLAG_FULLSCREEN
+                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+        )
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) applyImmersiveFullscreen()
+    }
+
     override fun onResume() {
         super.onResume()
+        applyImmersiveFullscreen()
         carStage.resumeAnimation()
         uiHandler.post(tickRunnable)
     }
@@ -223,6 +244,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
 
     private fun showParkingDialog() {
         val dialog = Dialog(this)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.setContentView(R.layout.dialog_parking)
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.62).toInt(), LinearLayout.LayoutParams.WRAP_CONTENT)
 
@@ -267,6 +289,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
 
     private fun showConnectivityDialog() {
         val dialog = Dialog(this)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.setContentView(R.layout.dialog_connectivity)
         val wifiMgr = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
         val btAdapter = BluetoothAdapter.getDefaultAdapter()
@@ -319,6 +342,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
 
     private fun showMiniCalendar() {
         val dialog = Dialog(this)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.setContentView(R.layout.dialog_calendar)
         val now = Date()
         dialog.findViewById<TextView>(R.id.tvCalHeader).text =
@@ -328,6 +352,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
 
     private fun showTeslaSettings() {
         val dialog = Dialog(this)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.setContentView(R.layout.dialog_tesla_settings)
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.65).toInt(), LinearLayout.LayoutParams.WRAP_CONTENT)
         dialog.findViewById<View>(R.id.btnSetCycleWall).setOnClickListener {
@@ -394,6 +419,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
 
     private fun showAppDrawer(replaceSlotIndex: Int?, bindNavMode: Boolean) {
         val dialog = Dialog(this)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.setContentView(R.layout.dialog_app_drawer)
         dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.78).toInt(), LinearLayout.LayoutParams.WRAP_CONTENT)
         val title = dialog.findViewById<TextView>(R.id.tvDrawerTitle)

@@ -1,7 +1,9 @@
 <resources>
     <style name="Theme.ChangshengLauncher" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="android:windowFullscreen">false</item>
-        <item name="android:statusBarColor">@color/dark_bg_canvas</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@color/dock_bg</item>
     </style>
 </resources>
