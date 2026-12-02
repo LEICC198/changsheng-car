@@ -11,8 +11,8 @@ android {
         applicationId = "com.changsheng.carlauncher"
         minSdk = 26
         targetSdk = 33
-        versionCode = 7
-        versionName = "7.0.0"
+        versionCode = 8
+        versionName = "8.0.0"
     }
 
     buildTypes {

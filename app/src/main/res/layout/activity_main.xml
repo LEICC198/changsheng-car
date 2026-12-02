@@ -3,697 +3,748 @@
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_wall_glacier"
-    android:orientation="vertical">
+    android:background="@drawable/bg_wall_titanium"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
 
-    <!-- Top Bar (Enlarged for 10" Car Screen, Replaces Hidden Stock Status Bar) -->
+    <!-- ENLARGED TOP BAR FOR 8-INCH SCREEN (54dp) -->
     <LinearLayout
-        android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:background="@color/dark_bg_left"
+        android:layout_height="54dp"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="20dp">
+        android:orientation="horizontal">
 
+        <!-- Left: Bigger Tactile Wi-Fi / Hotspot / Bluetooth Pill Buttons -->
         <LinearLayout
-            android:id="@+id/btnQuickConnGroup"
+            android:id="@+id/btnQuickWifi"
             android:layout_width="wrap_content"
-            android:layout_height="44dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_top_pill"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
-
+            android:paddingStart="12dp"
+            android:paddingEnd="14dp">
             <ImageView
-                android:id="@+id/ivQuickWifi"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="5dp"
-                android:src="@drawable/ic_wifi"
-                android:contentDescription="WiFi快捷开关" />
-
-            <ImageView
-                android:id="@+id/ivQuickHotspot"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginStart="8dp"
-                android:padding="5dp"
-                android:src="@drawable/ic_hotspot"
-                android:contentDescription="热点快捷开关" />
-
-            <ImageView
-                android:id="@+id/ivQuickBt"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginStart="8dp"
-                android:padding="5dp"
-                android:src="@drawable/ic_bluetooth"
-                android:contentDescription="蓝牙快捷开关" />
-        </LinearLayout>
-
-        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-
-        <LinearLayout
-            android:id="@+id/btnClockCalendar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_wifi" />
             <TextView
-                android:id="@+id/tvClock"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="12:56"
-                android:textColor="@color/dark_text_primary"
-                android:textSize="34sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvDate"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="2026年11月29日 星期日"
-                    android:textColor="@color/dark_text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvLunar"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="农历十月廿一"
-                    android:textColor="@color/dark_text_secondary"
-                    android:textSize="13sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-
-        <LinearLayout
-            android:id="@+id/parkPillWrap"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:background="@drawable/bg_park_idle"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="14dp">
-
-            <TextView
-                android:id="@+id/btnQuickPark"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="● 停车计时"
+                android:layout_marginStart="6dp"
+                android:text="Wi-Fi"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/btnParkHistory"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_marginStart="12dp"
-                android:gravity="center"
-                android:text="记录"
-                android:textColor="#CBD5E1"
-                android:textSize="13sp" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/btnWallpaper"
+        <LinearLayout
+            android:id="@+id/btnQuickHotspot"
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:layout_marginStart="10dp"
-            android:background="@drawable/bg_pill_outline"
+            android:layout_height="42dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_top_pill"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="14dp">
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_hotspot" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="热点"
+                android:textColor="#E2E8F0"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnQuickBluetooth"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_top_pill"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="14dp">
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_bluetooth" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="蓝牙"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Right: Bigger Vehicle Signal / Wallpaper / Settings Pills -->
+        <TextView
+            android:id="@+id/btnCanSignal"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_top_pill"
             android:gravity="center"
-            android:paddingHorizontal="14dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="车辆信号"
+            android:textColor="#6EE7B7"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnCycleWallpaper"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_top_pill"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
             android:text="换壁纸"
-            android:textColor="@color/dark_text_primary"
-            android:textSize="13sp"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btnOpenSettings"
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:layout_marginStart="10dp"
-            android:background="@drawable/bg_pill_blue"
+            android:layout_height="42dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_pill_orange"
             android:gravity="center"
-            android:paddingHorizontal="16dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
             android:text="设置"
             android:textColor="#FFFFFF"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Main Split Canvas -->
+    <!-- MAIN 16:10 WORKSPACE: LEFT RUNNING CAT (40%) + RIGHT 4-QUADRANT BENTO (60%) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="8dp"
         android:layout_weight="1"
         android:orientation="horizontal">
 
-        <!-- Left 39%: Photorealistic 3D Car Stage + Large Speed + Media -->
+        <!-- LEFT HERO CARD (40%): RUNNING GINGER CAT + REAL CLUSTER SIGNALS + SPEED -->
         <FrameLayout
-            android:id="@+id/leftPanel"
+            android:id="@+id/cardLeftCat"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="39">
+            android:layout_weight="40"
+            android:background="@drawable/bg_card_plan2_dark">
 
-            <com.changsheng.carlauncher.Car3DStageView
-                android:id="@+id/car3dStage"
+            <com.changsheng.carlauncher.RunningCatStageView
+                android:id="@+id/catStageView"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="112dp"
-                android:background="@drawable/bg_top_scrim" />
-
+            <!-- Top Signal Badges & Huge GPS Speed -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="14dp">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="top"
                     android:orientation="horizontal">
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/badgeHandbrake"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_pill_outline"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="4dp"
-                            android:text="(P) 手刹"
-                            android:textColor="@color/accent_red"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/badgeHeadlight"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_pill_outline"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="4dp"
-                            android:text="大灯"
-                            android:textColor="@color/accent_green"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/badgeReverse"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_pill_outline"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="4dp"
-                            android:text="R 倒车"
-                            android:textColor="@color/dark_text_secondary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="end"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvSpeed"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="0"
-                            android:textColor="#FFFFFF"
-                            android:textSize="54sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="KM/H · GPS"
-                            android:textColor="@color/accent_blue"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
-
-                <!-- Enlarged Floating Media Card -->
-                <LinearLayout
-                    android:id="@+id/mediaCard"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card_dark"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
                     <TextView
-                        android:id="@+id/tvMediaTitle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="离线音频 · 蓝牙音乐 / 收音机"
-                        android:textColor="@color/dark_text_primary"
-                        android:textSize="15sp"
+                        android:id="@+id/badgeHandbrake"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_badge_inactive"
+                        android:gravity="center"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:text="(P) 手刹"
+                        android:textColor="#9CA3AF"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="44dp"
-                        android:layout_marginTop="8dp"
+                    <TextView
+                        android:id="@+id/badgeHeadlight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_badge_inactive"
                         android:gravity="center"
-                        android:orientation="horizontal">
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:text="大灯"
+                        android:textColor="#9CA3AF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
 
-                        <ImageButton
-                            android:id="@+id/btnMediaPrev"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:src="@drawable/ic_prev"
-                            android:contentDescription="上一首" />
-
-                        <ImageButton
-                            android:id="@+id/btnMediaPlayPause"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:src="@drawable/ic_play_pause"
-                            android:contentDescription="播放暂停" />
-
-                        <ImageButton
-                            android:id="@+id/btnMediaNext"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:src="@drawable/ic_next"
-                            android:contentDescription="下一首" />
-                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/badgeReverse"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_badge_inactive"
+                        android:gravity="center"
+                        android:paddingStart="11dp"
+                        android:paddingEnd="11dp"
+                        android:text="R 倒车"
+                        android:textColor="#9CA3AF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/speedTapArea"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvSpeedValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="54sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginBottom="6dp"
+                        android:text="km/h"
+                        android:textColor="#9CA3AF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvCatMood"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="离线 GPS 待机 · 轻点橘猫互动"
+                    android:textColor="#9CA3AF"
+                    android:textSize="12sp" />
             </LinearLayout>
         </FrameLayout>
 
-        <!-- Right 61%: Enlarged Amap Hero (with Road Vector Graphic) + ZLINK & Settings -->
+        <!-- RIGHT 4-QUADRANT BENTO GRID (60%) -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="61"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_marginStart="12dp"
+            android:layout_weight="60"
+            android:orientation="vertical">
 
+            <!-- 3-Second Boot ZLINK Countdown Banner -->
             <LinearLayout
-                android:id="@+id/parkSummaryBanner"
+                android:id="@+id/bannerCountdown"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:background="@drawable/bg_card_dark"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_pill_orange"
                 android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="14dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="10dp"
                 android:visibility="gone">
-
                 <TextView
-                    android:id="@+id/tvParkSummary"
+                    android:id="@+id/tvCountdownText"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="本次停车已自动结算"
-                    android:textColor="#4ADE80"
-                    android:textSize="15sp"
+                    android:text="3 秒后自动进入 ZLINK 互联..."
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
-
                 <TextView
-                    android:id="@+id/btnCloseSummary"
+                    android:id="@+id/btnCancelCountdown"
                     android:layout_width="wrap_content"
                     android:layout_height="34dp"
-                    android:background="@drawable/bg_pill_outline"
+                    android:background="#40000000"
                     android:gravity="center"
-                    android:paddingHorizontal="14dp"
-                    android:text="知道了"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="取消"
                     android:textColor="#FFFFFF"
-                    android:textSize="13sp" />
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
+            <!-- TOP ROW: HUGE CLOCK & DATE (56%) + COMPACT AMAP MINI-WINDOW (44%) -->
             <LinearLayout
-                android:id="@+id/countdownBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:background="@drawable/bg_card_dark"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvCountdownText"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="3 秒后自动进入 ZLINK..."
-                        android:textColor="@color/dark_text_primary"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/btnCancelCountdown"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:background="@drawable/bg_pill_outline"
-                        android:gravity="center"
-                        android:paddingHorizontal="18dp"
-                        android:text="取消"
-                        android:textColor="@color/dark_text_primary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:id="@+id/btnLaunchZlinkNow"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:layout_marginStart="10dp"
-                        android:background="@drawable/bg_pill_blue"
-                        android:gravity="center"
-                        android:paddingHorizontal="18dp"
-                        android:text="立即进入"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <ProgressBar
-                    android:id="@+id/pbCountdown"
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="6dp"
-                    android:layout_marginTop="10dp"
-                    android:max="3000"
-                    android:progress="3000" />
-            </LinearLayout>
-
-            <!-- Hero Card: Amap with Vector Road Graphic & Big Controls -->
-            <FrameLayout
-                android:id="@+id/amapHeroCard"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_card_dark">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/bg_amap_vector"
-                    android:contentDescription="导航装饰路网" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:padding="22dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="● 本地离线导航 · 主导航入口"
-                                android:textColor="@color/accent_blue"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvAmapTitle"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:text="高德地图车机版"
-                                android:textColor="@color/dark_text_primary"
-                                android:textSize="30sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/btnBindAmap"
-                            android:layout_width="wrap_content"
-                            android:layout_height="38dp"
-                            android:background="@drawable/bg_pill_outline"
-                            android:gravity="center"
-                            android:paddingHorizontal="16dp"
-                            android:text="切换第三方高德 ▾"
-                            android:textColor="@color/dark_text_primary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/tvBoundAmapPkg"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="支持绑定 U 盘安装的第三方新版高德 APK"
-                            android:textColor="@color/dark_text_secondary"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:id="@+id/btnLaunchAmap"
-                            android:layout_width="wrap_content"
-                            android:layout_height="52dp"
-                            android:background="@drawable/bg_pill_blue"
-                            android:gravity="center"
-                            android:paddingHorizontal="32dp"
-                            android:text="启动高德导航"
-                            android:textColor="#FFFFFF"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </LinearLayout>
-            </FrameLayout>
-
-            <!-- Bottom Row (Enlarged) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="128dp"
-                android:layout_marginTop="14dp"
                 android:orientation="horizontal">
 
+                <!-- HUGE CLOCK + LARGE DATE + LUNAR CARD -->
                 <LinearLayout
-                    android:id="@+id/zlinkCard"
+                    android:id="@+id/cardClock"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card_dark"
+                    android:layout_weight="56"
+                    android:background="@drawable/bg_card_plan2_dark"
+                    android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/tvZlinkTitle"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="ZLINK 互联"
-                            android:textColor="@color/dark_text_primary"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
-
-                        <androidx.appcompat.widget.SwitchCompat
-                            android:id="@+id/switchAutoZlink"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:checked="true"
-                            android:text="3秒自启 "
-                            android:textColor="@color/dark_text_secondary"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+                    android:padding="12dp">
 
                     <TextView
-                        android:id="@+id/btnLaunchZlink"
-                        android:layout_width="match_parent"
-                        android:layout_height="44dp"
-                        android:background="@drawable/bg_pill_blue"
-                        android:gravity="center"
-                        android:text="立即进入 CarPlay / ZLINK"
+                        android:id="@+id/tvClock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="10:50"
                         android:textColor="#FFFFFF"
+                        android:textSize="70sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="2026年12月02日 星期三"
+                        android:textColor="#F8FAFC"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLunar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="农历十月廿四"
+                        android:textColor="#9CA3AF"
                         android:textSize="15sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
+                <!-- COMPACT AMAP MINI-WINDOW CARD -->
                 <LinearLayout
-                    android:id="@+id/quickCard"
+                    android:id="@+id/cardAmap"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_card_dark"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="44"
+                    android:background="@drawable/bg_card_plan2_dark"
                     android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:id="@+id/tvQuickTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="原车协议与车机设置"
-                        android:textColor="@color/dark_text_primary"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+                    android:padding="12dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="44dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/btnQuickOrigCar"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_pill_outline"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_squircle_blue"
                             android:gravity="center"
-                            android:text="原车功能"
-                            android:textColor="@color/dark_text_primary"
-                            android:textSize="14sp"
+                            android:text="▲"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
 
                         <TextView
-                            android:id="@+id/btnQuickSettings"
                             android:layout_width="0dp"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="高德地图"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnSwitchAmap"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:background="@drawable/bg_top_pill"
+                            android:gravity="center"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:text="换版本"
+                            android:textColor="#CBD5E1"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:id="@+id/btnLaunchAmap"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_amap_vector">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:layout_gravity="bottom|end"
+                            android:layout_margin="8dp"
+                            android:background="@drawable/bg_squircle_blue"
+                            android:gravity="center"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="启动导航 ›"
+                            android:textColor="#FFFFFF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- BOTTOM ROW: PARKING TIMER (56%) + STACKED ZLINK & AUDIO (44%) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <!-- PARKING TIMER CARD (GREEN IDLE -> CLOCKWISE ORANGE GRADIENT ACTIVE) -->
+                <LinearLayout
+                    android:id="@+id/cardParking"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="56"
+                    android:background="@drawable/bg_park_card_idle"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvParkBadge"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_squircle_green"
+                            android:gravity="center"
+                            android:text="P"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="停车计时"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnParkToggle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:background="@drawable/bg_pill_orange"
+                            android:gravity="center"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp"
+                            android:text="开始计时"
+                            android:textColor="#FFFFFF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnParkHistory"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_top_pill"
+                            android:gravity="center"
+                            android:paddingStart="11dp"
+                            android:paddingEnd="11dp"
+                            android:text="记录"
+                            android:textColor="#E2E8F0"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvParkTimer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:text="00:00:00"
+                        android:textColor="#FFFFFF"
+                        android:textSize="44sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvParkLatest"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="就绪 · 点击开始带提示音，断电自动结算"
+                        android:textColor="#9CA3AF"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- STACKED ZLINK CARPLAY + BLUETOOTH AUDIO -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="44"
+                    android:orientation="vertical">
+
+                    <!-- ZLINK Tile -->
+                    <LinearLayout
+                        android:id="@+id/cardZlink"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card_plan2_dark"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="10dp">
+
+                        <TextView
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_squircle_green"
+                            android:gravity="center"
+                            android:text="▶"
+                            android:textColor="#FFFFFF"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/btnLaunchZlink"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
-                            android:background="@drawable/bg_pill_blue"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ZLINK CarPlay"
+                                android:textColor="#FFFFFF"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="点击进入手机互联"
+                                android:textColor="#9CA3AF"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <Switch
+                            android:id="@+id/switchAutoZlink"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <!-- Audio Controls Tile -->
+                    <LinearLayout
+                        android:id="@+id/cardAudio"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card_plan2_dark"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="10dp">
+
+                        <TextView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_squircle_rose"
                             android:gravity="center"
-                            android:text="长生设置"
+                            android:text="♪"
+                            android:textColor="#FFFFFF"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="蓝牙音乐"
                             android:textColor="#FFFFFF"
                             android:textSize="14sp"
                             android:textStyle="bold" />
+
+                        <ImageView
+                            android:id="@+id/btnMediaPrev"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_prev" />
+
+                        <ImageView
+                            android:id="@+id/btnMediaPlay"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_squircle_rose"
+                            android:padding="9dp"
+                            android:src="@drawable/ic_play_pause" />
+
+                        <ImageView
+                            android:id="@+id/btnMediaNext"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_next" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Enlarged Bottom Dock (76dp height, 46dp crisp icons!) -->
+    <!-- BOTTOM 3-SECTION BAR (66dp): BRAND + FLOATING DOCK + EASY-TAP [- / VOL / +] -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="76dp"
-        android:background="@color/dock_bg"
+        android:layout_height="66dp"
+        android:layout_marginTop="8dp"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="20dp">
+        android:orientation="horizontal">
 
+        <!-- Far Left: "长生车机" Brand Logo -->
         <LinearLayout
-            android:id="@+id/dockBrandBtn"
+            android:id="@+id/btnBrandHome"
             android:layout_width="wrap_content"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingEnd="14dp">
+            android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@drawable/ic_changsheng_logo"
-                android:contentDescription="长生车机Logo" />
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/ic_changsheng_logo" />
 
             <TextView
+                android:id="@+id/tvBrandName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:letterSpacing="0.14"
+                android:layout_marginStart="8dp"
+                android:letterSpacing="0.10"
                 android:text="长生车机"
                 android:textColor="#FFFFFF"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvDock"
+        <View
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:paddingHorizontal="10dp" />
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
-        <ImageButton
-            android:id="@+id/btnAppDrawer"
-            android:layout_width="54dp"
+        <!-- Center: Floating Dark Pill Dock -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="58dp"
+            android:background="@drawable/bg_dock_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvDock"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:overScrollMode="never" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="#26FFFFFF" />
+
+            <ImageView
+                android:id="@+id/btnAppDrawer"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_vol_btn_dark"
+                android:padding="10dp"
+                android:src="@drawable/ic_apps" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Far Right: Large Thumb-Friendly [-] Volume [+] Controls -->
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="54dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_apps"
-            android:contentDescription="全部应用" />
+            android:background="@drawable/bg_dock_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp">
 
-        <TextView
-            android:id="@+id/btnVolDown"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="8dp"
-            android:gravity="center"
-            android:text="−"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp" />
+            <TextView
+                android:id="@+id/btnVolDown"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_vol_btn_dark"
+                android:gravity="center"
+                android:text="−"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/btnVolUp"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:gravity="center"
-            android:text="+"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp" />
+            <TextView
+                android:id="@+id/tvVolValue"
+                android:layout_width="46dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="18"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnVolUp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_vol_btn_orange"
+                android:gravity="center"
+                android:text="+"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>
