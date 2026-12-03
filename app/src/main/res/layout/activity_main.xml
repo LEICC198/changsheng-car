@@ -97,8 +97,10 @@
             android:layout_width="wrap_content"
             android:layout_height="42dp"
             android:background="@drawable/bg_top_pill"
+            android:drawableStart="@drawable/ic_signal_pulse"
+            android:drawablePadding="6dp"
             android:gravity="center"
-            android:paddingStart="14dp"
+            android:paddingStart="12dp"
             android:paddingEnd="14dp"
             android:text="车辆信号"
             android:textColor="#6EE7B7"
@@ -175,7 +177,9 @@
                         android:gravity="center"
                         android:paddingStart="11dp"
                         android:paddingEnd="11dp"
-                        android:text="(P) 手刹"
+                        android:drawableStart="@drawable/ic_cluster_brake"
+                        android:drawablePadding="5dp"
+                        android:text="手刹"
                         android:textColor="#9CA3AF"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -189,6 +193,8 @@
                         android:gravity="center"
                         android:paddingStart="11dp"
                         android:paddingEnd="11dp"
+                        android:drawableStart="@drawable/ic_cluster_headlight"
+                        android:drawablePadding="5dp"
                         android:text="大灯"
                         android:textColor="#9CA3AF"
                         android:textSize="13sp"
@@ -203,6 +209,8 @@
                         android:gravity="center"
                         android:paddingStart="11dp"
                         android:paddingEnd="11dp"
+                        android:drawableStart="@drawable/ic_cluster_reverse"
+                        android:drawablePadding="5dp"
                         android:text="R 倒车"
                         android:textColor="#9CA3AF"
                         android:textSize="13sp"
@@ -357,15 +365,10 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <TextView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:background="@drawable/bg_squircle_blue"
-                            android:gravity="center"
-                            android:text="▲"
-                            android:textColor="#FFFFFF"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:src="@drawable/ic_amap_rich" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -530,15 +533,10 @@
                         android:paddingStart="12dp"
                         android:paddingEnd="10dp">
 
-                        <TextView
-                            android:layout_width="38dp"
-                            android:layout_height="38dp"
-                            android:background="@drawable/bg_squircle_green"
-                            android:gravity="center"
-                            android:text="▶"
-                            android:textColor="#FFFFFF"
-                            android:textSize="17sp"
-                            android:textStyle="bold" />
+                        <ImageView
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:src="@drawable/ic_zlink_rich" />
 
                         <LinearLayout
                             android:id="@+id/btnLaunchZlink"
@@ -557,7 +555,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="点击进入手机互联"
+                                android:text="自动切态连 CarPlay"
                                 android:textColor="#9CA3AF"
                                 android:textSize="11sp" />
                         </LinearLayout>
@@ -582,15 +580,10 @@
                         android:paddingStart="12dp"
                         android:paddingEnd="10dp">
 
-                        <TextView
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_squircle_rose"
-                            android:gravity="center"
-                            android:text="♪"
-                            android:textColor="#FFFFFF"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_music_rich" />
 
                         <TextView
                             android:layout_width="0dp"

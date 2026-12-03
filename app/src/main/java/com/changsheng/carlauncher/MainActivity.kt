@@ -391,6 +391,10 @@ class MainActivity : AppCompatActivity(), LocationListener {
     }
 
     private fun launchPackage(pkg: String) {
+        if (pkg.lowercase(Locale.ROOT).contains("zlink") || pkg.lowercase(Locale.ROOT).contains("carplay")) {
+            ZlinkConnector.prepareAndLaunch(this, pkg)
+            return
+        }
         val intent = packageManager.getLaunchIntentForPackage(pkg)
         if (intent != null) {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -408,8 +412,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
 
     private fun launchZlink() {
         val pkg = repo.findZlinkPackage(allApps)
-        if (pkg != null) launchPackage(pkg)
-        else Toast.makeText(this, "未检测到 ZLINK 应用", Toast.LENGTH_SHORT).show()
+        ZlinkConnector.prepareAndLaunch(this, pkg)
     }
 
     private fun startBootCountdown() {
